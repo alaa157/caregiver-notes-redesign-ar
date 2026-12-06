@@ -35,11 +35,11 @@ The app is built for careful record-keeping. It is **not** a diagnostic or medic
   <tr>
     <td align="center" width="50%">
       <img src="assets/landing-light.png" alt="Rafeek landing page in light mode" />
-      <br /><sub><b>Light mode</b></sub>
+      <br /><sub><b>Landing page</b></sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/landing-dark.png" alt="Rafeek landing page in dark mode" />
-      <br /><sub><b>Dark mode</b></sub>
+      <img src="assets/workspace-light.png" alt="Rafeek caregiver workspace in light mode" />
+      <br /><sub><b>Caregiver workspace</b></sub>
     </td>
   </tr>
 </table>
