@@ -1,0 +1,101 @@
+/* Public landing and illustration styling; shared controls stay in base.css and ui.css. */
+/* This file keeps the live auth illustration / feature-card rules and the landing Arabic
+   font subsets. The legacy landing-layout rules were removed: the landing page is built on
+   landing.css and design tokens, so those selectors matched nothing (issue #833).
+   The journal drawing and the language-badge shadow now use theme-aware roles so the
+   illustration follows the selected theme; legacy container literals are overridden by
+   the token-based rules further down. */
+.care-illustration { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; justify-self: end; border: 1px solid #e2e7d6; border-radius: 44% 44% 22px 22px; background: #edf1e3; overflow: hidden; animation: reveal .8s .1s var(--ease) both; isolation: isolate; }
+.illustration-halo { position: absolute; inset: 10% 12% 15%; border-radius: 50%; border: 1px solid #d4dec6; box-shadow: 0 0 0 22px rgb(220 228 204 / 35%), 0 0 0 45px rgb(227 233 212 / 30%); }
+.botanical { position: absolute; inset: 0; width: 100%; height: 100%; }
+.journal-paper { position: absolute; width: 49%; height: 60%; inset-block-start: 23%; inset-inline-start: 25%; border-radius: 10px; }
+.journal-paper--back { transform: rotate(8deg); background: var(--caregiver-primary-soft); border: 1px solid var(--caregiver-border); }
+.journal-paper--front { background: var(--caregiver-surface); border: 1px solid var(--caregiver-border); box-shadow: var(--ui-shadow); transform: rotate(-7deg); padding: 26px 21px 22px 29px; }
+.journal-binding { position: absolute; inset-inline-start: 10px; inset-block: 15px; width: 2px; border-inline-start: 1px dashed var(--caregiver-border-soft); }
+.journal-heading { display: flex; align-items: center; gap: 8px; color: var(--caregiver-ink); font-size: 14px; font-weight: 550; letter-spacing: -.025em; white-space: nowrap; }
+.journal-divider { height: 1px; background: var(--caregiver-border-soft); margin-block: 15px 22px; }
+.journal-rules { display: flex; flex-direction: column; gap: 17px; }
+.journal-rules span { height: 1px; width: 100%; background: var(--caregiver-border-soft); }
+.journal-rules span:last-child { width: 75%; }
+.journal-stamp { position: absolute; inset-inline-end: 18px; bottom: 38px; width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid var(--caregiver-border); border-radius: 50%; color: var(--caregiver-success); background: var(--caregiver-success-container); transform: rotate(12deg); }
+.journal-caption { position: absolute; bottom: 20px; inset-inline-start: 28px; inset-inline-end: 15px; color: var(--caregiver-muted); font-size: 9px; }
+.illustration-language { position: absolute; inset-inline-start: 8%; top: 18%; display: flex; align-items: center; gap: 9px; border: 1px solid #dce4d2; border-radius: 9px; padding: 12px 14px; color: #38573d; background: #fffdf8; font-size: 11px; box-shadow: var(--ui-shadow); transform: rotate(-4deg); }
+.illustration-language [lang='ar'] { font-size: 11px; }
+.language-divider { width: 1px; height: 14px; background: var(--caregiver-border-soft); }
+.illustration-caption { position: absolute; bottom: 6%; inset-inline: 6%; display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 10px; letter-spacing: .035em; color: #5d7153; }
+.caption-line { width: 20px; height: 1px; background: var(--caregiver-border-soft); }
+.feature-card { min-width: 0; padding: 25px 27px 23px; background: #fcfdf9; border: 1px solid #e0e5d9; border-radius: var(--radius); transition: border-color .2s, box-shadow .2s; }
+.feature-card:hover { border-color: #bfcdb6; box-shadow: 0 5px 16px rgb(56 73 46 / 5%); }
+.feature-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 24px; }
+.feature-icon { display: grid; place-items: center; width: 45px; height: 45px; background: #edf2e5; border-radius: 12px; color: #3b6446; flex-shrink: 0; }
+.feature-status { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1px solid #e1e6da; border-radius: 5px; color: #5b6954; font-size: 10px; line-height: 1.5; white-space: nowrap; }
+.feature-status--available { color: #315e3f; border-color: #d5e1c9; background: #eef4e6; }
+.feature-card h3 { font-size: 18px; font-weight: 550; line-height: 1.4; letter-spacing: -.025em; margin-bottom: 10px; }
+.feature-card p { color: var(--color-muted); font-size: 13px; line-height: 1.85; margin-bottom: 0; }
+:lang(ar) .feature-card h3 { line-height: 1.7; letter-spacing: 0; }
+:lang(ar) .journal-paper--front { padding-inline: 28px 20px; transform: rotate(7deg); }
+:lang(ar) .journal-paper--back { transform: rotate(-8deg); }
+:lang(ar) .journal-heading { font-size: 13px; letter-spacing: 0; }
+:lang(ar) .journal-caption { font-size: 8px; }
+:lang(ar) .illustration-caption { letter-spacing: 0; }
+@media (max-width: 1024px) {
+  .feature-card { padding: 22px; }
+  .journal-paper--front { padding: 20px 15px 20px 25px; }
+  .journal-heading { font-size: 12px; gap: 5px; }
+  .journal-rules { gap: 14px; }
+}
+@media (max-width: 760px) {
+  .care-illustration { justify-self: center; width: min(100%, 400px); }
+  .journal-paper--front { padding: 24px 18px 20px 28px; }
+  .journal-heading { font-size: 14px; }
+  .feature-card { padding: 24px; }
+  .feature-card-top { margin-bottom: 19px; }
+}
+@media (max-width: 540px) {
+  .care-illustration { width: min(100%, 350px); }
+  .journal-heading { font-size: 12px; }
+  .journal-paper--front { padding: 19px 14px 18px 24px; }
+  .journal-divider { margin-block: 13px 18px; }
+  .journal-rules { gap: 13px; }
+  .journal-stamp { width: 43px; height: 43px; bottom: 31px; }
+  .journal-stamp .icon { width: 28px; height: 28px; }
+  .journal-caption { font-size: 7px; bottom: 13px; inset-inline-start: 22px; }
+  .illustration-language { font-size: 10px; padding: 10px 11px; gap: 7px; }
+  .illustration-caption { font-size: 9px; }
+  .feature-card h3 { font-size: 18px; }
+  :lang(ar) .journal-heading { font-size: 10px; }
+  :lang(ar) .journal-caption { font-size: 7px; }
+}
+@media (forced-colors: active) {
+  .feature-icon { border: 1px solid ButtonText; }
+}
+
+.care-illustration { max-width: 480px; border-radius: 38% 38% 24px 24px; border-color: var(--caregiver-border-soft); background: var(--ui-tint); }
+.illustration-halo { border-color: var(--caregiver-border); box-shadow: 0 0 0 22px color-mix(in srgb, var(--caregiver-primary-soft) 35%, transparent), 0 0 0 45px color-mix(in srgb, var(--caregiver-primary-soft) 18%, transparent); }
+.illustration-language { background: var(--caregiver-surface); border-color: var(--caregiver-border); color: var(--caregiver-ink); }
+.illustration-caption { color: var(--caregiver-muted); }
+.caption-line { background: var(--caregiver-border-soft); }
+.feature-card { padding: 28px; border-color: var(--caregiver-border-soft); background: var(--caregiver-surface); border-radius: 18px; box-shadow: var(--ui-shadow); }
+.feature-card:hover { border-color: var(--caregiver-border); box-shadow: var(--ui-shadow); }
+.feature-icon { color: var(--caregiver-ink); background: var(--ui-tint); border-radius: 14px; }
+.feature-card h3 { font-size: 19px; font-weight: 650; }
+.feature-card p { font-size: 14px; line-height: 1.8; }
+.feature-status { color: var(--caregiver-muted); background: var(--caregiver-background); border-color: var(--caregiver-border-soft); border-radius: 99px; }
+.feature-status--available { color: var(--caregiver-success); background: var(--caregiver-success-container); }
+.panel-aside .care-illustration { max-width: 340px; margin-inline: auto; border-radius: 34px; aspect-ratio: 1.15; }
+
+@media (max-width: 1000px) {
+  .feature-card { padding: 24px; }
+  .feature-card-top { flex-wrap: wrap; }
+}
+
+/* Landing-only Arabic subsets. These use their own family names so they never
+   collide with the app-wide 'Noto Sans Arabic Variable' face from Fontsource
+   (see base.css :lang(ar)); app copy always resolves to that one face. Chars
+   outside these ranges fall through to the full face via the explicit stacks
+   on .landing-page / .landing-screen. */
+@font-face{font-family:'Noto Sans Arabic Landing';font-style:normal;font-weight:100 900;font-display:swap;src:url('../features/landing/noto-sans-arabic-landing.woff2') format('woff2-variations');unicode-range:U+060C,U+061B,U+061F,U+0621-063A,U+0641-064B,U+064D-0651,U+0660-0668,U+066C}
+
+/* Arabic glyphs used only by the decorative landing mock screens; kept tiny so
+   the English page does not download the full Arabic face. */
+@font-face{font-family:'Noto Sans Arabic Mock';font-style:normal;font-weight:100 900;font-display:swap;src:url('../features/landing/noto-sans-arabic-mock.woff2') format('woff2-variations');unicode-range:U+0020,U+060C,U+0621,U+0626-062D,U+062F,U+0631-0632,U+0638,U+0641,U+0644-0648,U+064A,U+0661-0662}
